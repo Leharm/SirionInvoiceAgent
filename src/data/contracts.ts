@@ -1,5 +1,6 @@
 import { Contract } from './types';
 
+// Real contract data from your Excel file (25 contracts)
 export const contracts: Contract[] = [
   { contractId: 'C000001', contractName: 'MSA – Services for Region NA', vendorId: 'VEND-001', startDate: '2025-04-03', endDate: '2026-04-03', autoRenew: false, contractType: 'Services', totalContractValue: 761000, status: 'Active', storageLocationURL: 'https://example.com/contracts/C000001.pdf' },
   { contractId: 'C000002', contractName: 'MSA – Services for Region Global', vendorId: 'VEND-002', startDate: '2025-03-03', endDate: '2026-03-03', autoRenew: true, contractType: 'Infrastructure', totalContractValue: 687000, status: 'Active', storageLocationURL: 'https://example.com/contracts/C000002.pdf' },
@@ -27,4 +28,3 @@ export const contracts: Contract[] = [
   { contractId: 'C000024', contractName: 'MSA – Services for Region APAC', vendorId: 'VEND-024', startDate: '2025-03-18', endDate: '2026-03-18', autoRenew: true, contractType: 'Services', totalContractValue: 221000, status: 'Active', storageLocationURL: 'https://example.com/contracts/C000024.pdf' },
   { contractId: 'C000025', contractName: 'MSA – Services for Region APAC', vendorId: 'VEND-025', startDate: '2025-01-27', endDate: '2026-01-27', autoRenew: true, contractType: 'SaaS', totalContractValue: 1215000, status: 'Active', storageLocationURL: 'https://example.com/contracts/C000025.pdf' },
 ];
-

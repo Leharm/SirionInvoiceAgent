@@ -110,6 +110,31 @@ The contracts flagged are: CTR-2031, CTR-1884, CTR-1028, CTR-0971, CTR-2156, CTR
     };
   }
 
+  if (lowerQuery.includes('repeated') && lowerQuery.includes('dispute')) {
+    return {
+      message: `I've identified contracts with repeated invoice disputes this quarter (Q4 2025):
+
+**Top Disputed Contracts:**
+- C000023 (Vendor 23): 3 disputed invoices, $392K total value, $249K potential savings
+  - Main issue: Software licensing rates exceed contracted terms
+  
+- C000020 (Vendor 20): 2 disputed invoices, $363K total value, $48K potential savings
+  - Main issue: Cloud infrastructure pricing above agreed rates
+
+- C000021 (Vendor 21): 2 disputed invoices, $333K total value, $204K potential savings
+  - Main issue: Rate variance above uplift cap
+
+**Summary:**
+- 6 contracts with 2+ disputes
+- 14 total disputed invoices this quarter
+- $1.5M total value under dispute
+- $653K potential savings at stake
+
+The dominant discrepancy pattern is "Rate above contract maximum" - vendors consistently billing above contracted unit prices.`,
+      success: true,
+    };
+  }
+
   return {
     message: `I've analyzed your query: "${query}". Here are the insights I found based on the current invoice data.`,
     success: true,

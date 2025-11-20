@@ -55,7 +55,7 @@ export interface InvoiceLineItem {
   invoiceId: string;
   lineItemId: string;
   description: string;
-  serviceCategory: 'Support' | 'Storage' | 'Consulting' | 'Compute';
+  serviceCategory: string; // Made flexible to accommodate various categories
   billingPeriodStart: string;
   billingPeriodEnd: string;
   quantity: number;
@@ -66,17 +66,17 @@ export interface InvoiceLineItem {
   maxAllowedUnitPrice: number;
   priceVariancePercent: number;
   lineRiskLevel: 'Low' | 'Medium' | 'High';
-  discrepancyType: 'Rate above contract' | 'None';
+  discrepancyType: string; // Made flexible to accommodate various discrepancy types
   relatedClauseRef: string;
 }
 
 export interface SLATerm {
   contractId: string;
   slaId: string;
-  metricName: 'Uptime' | 'Sev1 response time';
+  metricName: string; // e.g., 'System Uptime', 'Response Time', 'Incident Response'
   metricTarget: number;
-  metricUnit: 'percent' | 'hours';
-  measurementWindow: 'Monthly';
+  metricUnit: '%' | 'hours' | 'days';
+  measurementWindow: string; // e.g., 'Monthly', 'Quarterly'
   creditRule: string;
   clauseReference: string;
 }
@@ -89,6 +89,14 @@ export interface SLAPerformance {
   actualMetricValue: number;
   breached: boolean;
   calculatedCreditAmt: number;
+}
+
+export interface InvoiceDecision {
+  invoiceId: string;
+  decisionDate: string; // YYYY-MM-DD
+  finalAction: 'Auto approve' | 'Open dispute' | 'Manual review' | 'Escalate';
+  reviewedBy: string;
+  reviewNotes: string;
 }
 
 // Joined/Enriched types for UI consumption

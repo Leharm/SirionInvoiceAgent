@@ -1,5 +1,6 @@
 import { Vendor } from './types';
 
+// Real vendor data from your Excel file (25 vendors)
 export const vendors: Vendor[] = [
   { vendorId: 'VEND-001', vendorName: 'Vendor 1', region: 'APAC', category: 'Marketing Services', criticalityTier: 'Strategic' },
   { vendorId: 'VEND-002', vendorName: 'Vendor 2', region: 'APAC', category: 'Logistics', criticalityTier: 'Strategic' },
@@ -27,4 +28,3 @@ export const vendors: Vendor[] = [
   { vendorId: 'VEND-024', vendorName: 'Vendor 24', region: 'LATAM', category: 'Marketing Services', criticalityTier: 'Important' },
   { vendorId: 'VEND-025', vendorName: 'Vendor 25', region: 'Europe', category: 'SaaS', criticalityTier: 'Important' },
 ];
-

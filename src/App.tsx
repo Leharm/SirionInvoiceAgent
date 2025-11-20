@@ -1,34 +1,41 @@
 import { useState } from 'react';
 import { AICopilot } from './components/AICopilot';
 import { InvoiceDashboard } from './components/InvoiceDashboard';
+import { IntroCard } from './components/IntroCard';
 import { DashboardState } from './types';
 import { defaultDashboardState } from './data';
 import { processNaturalLanguageQuery } from './utils/nlpFilter';
-import { parseAIResponseForDashboard } from './utils/aiResponseParser';
 
 function App() {
   const [dashboardState, setDashboardState] =
     useState<DashboardState>(defaultDashboardState);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const handleQuerySubmit = (query: string) => {
-    // Process the natural language query and update dashboard state
-    const newState = processNaturalLanguageQuery(query);
-    setDashboardState(newState);
+    // Start processing state
+    setIsProcessing(true);
+
+    // Simulate 2-second AI processing delay
+    setTimeout(() => {
+      // Process the natural language query and update dashboard state
+      const newState = processNaturalLanguageQuery(query);
+      setDashboardState(newState);
+      
+      // End processing state
+      setIsProcessing(false);
+    }, 2000);
   };
 
-  const handleAIResponse = (response: string) => {
-    console.log('AI Response received:', response);
-    
-    // Parse the AI response and update dashboard if applicable
-    const newState = parseAIResponseForDashboard(response);
-    if (newState) {
-      console.log('Updating dashboard with AI response data:', newState);
-      setDashboardState(newState);
-    }
+  const handleIntroDismiss = () => {
+    // Optional: scroll to top or focus dashboard
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div className="min-h-screen p-8">
+      {/* Intro Card - Shows on first visit */}
+      <IntroCard onDismiss={handleIntroDismiss} />
+
       {/* Top Bar with Logo */}
       <header className="mb-8 flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sirion-teal to-sirion-teal-soft"></div>
@@ -42,14 +49,17 @@ function App() {
         {/* Left Column - AI Copilot */}
         <aside className="h-full overflow-hidden">
           <AICopilot 
-            onQuerySubmit={handleQuerySubmit}
-            onAIResponse={handleAIResponse}
+            onQuerySubmit={handleQuerySubmit} 
+            isProcessing={isProcessing}
           />
         </aside>
 
         {/* Right Column - Dashboard */}
         <main className="h-full overflow-hidden">
-          <InvoiceDashboard dashboardState={dashboardState} />
+          <InvoiceDashboard 
+            dashboardState={dashboardState} 
+            isProcessing={isProcessing}
+          />
         </main>
       </div>
     </div>

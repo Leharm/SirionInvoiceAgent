@@ -1,12 +1,31 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Invoice } from '../data/types';
 
 interface InvoiceTableProps {
   invoices: Invoice[];
   onInvoiceClick: (invoice: Invoice) => void;
+  sortByDueDate?: boolean;
+  sortBySavings?: boolean;
 }
 
-export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceClick }) => {
+export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceClick, sortByDueDate = false, sortBySavings = false }) => {
+  // Sort invoices based on mode
+  const sortedInvoices = useMemo(() => {
+    if (sortBySavings) {
+      // Sort by potential savings descending (for overbilling mode)
+      return [...invoices].sort((a, b) => b.potentialSavings - a.potentialSavings);
+    }
+    if (sortByDueDate) {
+      // Sort by due date ascending (for work queue mode)
+      return [...invoices].sort((a, b) => {
+        const dateA = new Date(a.dueDate).getTime();
+        const dateB = new Date(b.dueDate).getTime();
+        return dateA - dateB;
+      });
+    }
+    return invoices;
+  }, [invoices, sortByDueDate, sortBySavings]);
+
   const formatCurrency = (amount: number) => {
     return `$${amount.toLocaleString()}`;
   };
@@ -51,7 +70,7 @@ export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceC
           Invoices (filtered)
         </h3>
         <span className="text-sm text-gray-500">
-          Showing {invoices.length} invoice{invoices.length !== 1 ? 's' : ''}
+          Showing {sortedInvoices.length} invoice{sortedInvoices.length !== 1 ? 's' : ''}
         </span>
       </div>
 
@@ -63,37 +82,37 @@ export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceC
                 Invoice ID
               </th>
               <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                Vendor
+                Vendor Name
               </th>
               <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
                 Contract ID
               </th>
-              <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                Invoice Date
-              </th>
-              <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                Due Date
-              </th>
               <th className="text-right py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                Amount
+                Total Amount
               </th>
               <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
                 Risk Level
               </th>
+              <th className="text-right py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                Potential Savings
+              </th>
               <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                Status
+                Due Date
+              </th>
+              <th className="text-left py-3 px-4 text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                Approval Status
               </th>
             </tr>
           </thead>
           <tbody>
-            {invoices.length === 0 ? (
+            {sortedInvoices.length === 0 ? (
               <tr>
                 <td colSpan={8} className="text-center py-8 text-gray-500">
                   No invoices match the current filters
                 </td>
               </tr>
             ) : (
-              invoices.map((invoice) => (
+              sortedInvoices.map((invoice) => (
                 <tr
                   key={invoice.invoiceId}
                   onClick={() => onInvoiceClick(invoice)}
@@ -108,16 +127,11 @@ export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceC
                   <td className="py-3 px-4 text-sm">
                     <a
                       href="#"
+                      onClick={(e) => e.stopPropagation()}
                       className="text-sirion-teal hover:underline font-medium"
                     >
                       {invoice.contractId}
                     </a>
-                  </td>
-                  <td className="py-3 px-4 text-sm text-gray-700">
-                    {formatDate(invoice.invoiceDate)}
-                  </td>
-                  <td className="py-3 px-4 text-sm text-gray-700">
-                    {formatDate(invoice.dueDate)}
                   </td>
                   <td className="py-3 px-4 text-sm text-right font-medium text-sirion-dark">
                     {formatCurrency(invoice.totalAmount)}
@@ -130,6 +144,12 @@ export const InvoiceTable: React.FC<InvoiceTableProps> = ({ invoices, onInvoiceC
                     >
                       {invoice.riskLevel}
                     </span>
+                  </td>
+                  <td className="py-3 px-4 text-sm text-right font-semibold text-red-600">
+                    {invoice.potentialSavings > 0 ? formatCurrency(invoice.potentialSavings) : '—'}
+                  </td>
+                  <td className="py-3 px-4 text-sm text-gray-700">
+                    {formatDate(invoice.dueDate)}
                   </td>
                   <td className="py-3 px-4">
                     <span

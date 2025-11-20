@@ -1,12 +1,20 @@
 import React from 'react';
 import { SummaryMetrics } from '../types';
 
-export type KpiType = 'total' | 'flagged' | 'highRisk' | 'savings' | 'overdue' | null;
+export type KpiType = 'total' | 'highRisk' | 'savings' | 'overdue' | null;
+
+export interface KpiLabels {
+  total: string;
+  highRisk: string;
+  savings: string;
+  overdue: string;
+}
 
 interface SummaryTilesProps {
   metrics: SummaryMetrics;
   activeKpi: KpiType;
   onKpiClick: (kpi: KpiType) => void;
+  labels?: KpiLabels;
 }
 
 interface TileProps {
@@ -46,12 +54,26 @@ const Tile: React.FC<TileProps> = ({ label, value, delta, isActive, onClick }) =
   );
 };
 
-export const SummaryTiles: React.FC<SummaryTilesProps> = ({ metrics, activeKpi, onKpiClick }) => {
+export const SummaryTiles: React.FC<SummaryTilesProps> = ({ 
+  metrics, 
+  activeKpi, 
+  onKpiClick,
+  labels 
+}) => {
+  const defaultLabels: KpiLabels = {
+    total: 'Total invoices this month',
+    highRisk: 'High risk invoices',
+    savings: 'Potential savings identified',
+    overdue: 'Overdue for approval',
+  };
+
+  const kpiLabels = labels || defaultLabels;
+
   return (
     <div className="bg-gradient-to-b from-white to-gray-50/50 rounded-3xl p-5 border border-gray-100/50 shadow-sm">
-      <div className="grid grid-cols-5 gap-4 divide-x divide-gray-100">
+      <div className="grid grid-cols-4 gap-4 divide-x divide-gray-100">
         <Tile
-          label="Total invoices this month"
+          label={kpiLabels.total}
           value={metrics.totalInvoices}
           delta={metrics.totalInvoicesDelta}
           kpiType="total"
@@ -59,15 +81,7 @@ export const SummaryTiles: React.FC<SummaryTilesProps> = ({ metrics, activeKpi, 
           onClick={() => onKpiClick(activeKpi === 'total' ? null : 'total')}
         />
         <Tile
-          label="Flagged for review"
-          value={metrics.flaggedForReview}
-          delta={metrics.flaggedForReviewDelta}
-          kpiType="flagged"
-          isActive={activeKpi === 'flagged'}
-          onClick={() => onKpiClick(activeKpi === 'flagged' ? null : 'flagged')}
-        />
-        <Tile
-          label="High risk invoices"
+          label={kpiLabels.highRisk}
           value={metrics.highRisk}
           delta={metrics.highRiskDelta}
           kpiType="highRisk"
@@ -75,7 +89,7 @@ export const SummaryTiles: React.FC<SummaryTilesProps> = ({ metrics, activeKpi, 
           onClick={() => onKpiClick(activeKpi === 'highRisk' ? null : 'highRisk')}
         />
         <Tile
-          label="Potential savings identified"
+          label={kpiLabels.savings}
           value={metrics.potentialSavings}
           delta={metrics.potentialSavingsDelta}
           kpiType="savings"
@@ -83,7 +97,7 @@ export const SummaryTiles: React.FC<SummaryTilesProps> = ({ metrics, activeKpi, 
           onClick={() => onKpiClick(activeKpi === 'savings' ? null : 'savings')}
         />
         <Tile
-          label="Overdue for approval"
+          label={kpiLabels.overdue}
           value={metrics.overdue}
           delta={metrics.overdueDelta}
           kpiType="overdue"

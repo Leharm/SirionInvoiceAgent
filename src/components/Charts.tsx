@@ -16,6 +16,11 @@ import { ChartDataPoint } from '../types';
 interface ChartsProps {
   companiesData: ChartDataPoint[];
   regionsData: ChartDataPoint[];
+  onVendorClick?: (vendorName: string) => void;
+  chartTitles?: {
+    companies: string;
+    regions: string;
+  };
 }
 
 const COLORS = ['#1da8a4', '#6bc7c4', '#a5e2e0', '#d4f1f0', '#e8f8f8'];
@@ -23,14 +28,23 @@ const COLORS = ['#1da8a4', '#6bc7c4', '#a5e2e0', '#d4f1f0', '#e8f8f8'];
 export const Charts: React.FC<ChartsProps> = ({
   companiesData,
   regionsData,
+  onVendorClick,
+  chartTitles,
 }) => {
+  const defaultTitles = {
+    companies: 'Invoices by company',
+    regions: 'Invoices by region',
+  };
+  
+  const titles = chartTitles || defaultTitles;
+
   return (
     <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100/50">
       <div className="grid grid-cols-2 gap-8">
         {/* Companies Chart */}
         <div>
           <h3 className="text-base font-semibold text-sirion-dark mb-4">
-            Invoices by company
+            {titles.companies}
           </h3>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={companiesData}>
@@ -50,7 +64,13 @@ export const Charts: React.FC<ChartsProps> = ({
                   borderRadius: '12px',
                 }}
               />
-              <Bar dataKey="value" fill="#1da8a4" radius={[8, 8, 0, 0]} />
+              <Bar 
+                dataKey="value" 
+                fill="#1da8a4" 
+                radius={[8, 8, 0, 0]}
+                onClick={(data) => onVendorClick?.(data.name)}
+                cursor="pointer"
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -58,7 +78,7 @@ export const Charts: React.FC<ChartsProps> = ({
         {/* Regions Chart */}
         <div>
           <h3 className="text-base font-semibold text-sirion-dark mb-4">
-            Invoices by region
+            {titles.regions}
           </h3>
           <ResponsiveContainer width="100%" height={240}>
             <PieChart>

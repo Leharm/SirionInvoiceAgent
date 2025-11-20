@@ -45,7 +45,6 @@ export function parseAIResponseForDashboard(response: string): DashboardState | 
       ...defaultDashboardState,
       metrics: {
         ...defaultDashboardState.metrics,
-        flaggedForReview: 34,
         highRisk: 15,
       },
       filterApplied: 'Contracts with SLA breaches',
@@ -59,8 +58,6 @@ export function parseAIResponseForDashboard(response: string): DashboardState | 
       metrics: {
         totalInvoices: 12,
         totalInvoicesDelta: '+2%',
-        flaggedForReview: 12,
-        flaggedForReviewDelta: '+2%',
         highRisk: 12,
         highRiskDelta: '+2%',
         potentialSavings: '$420K',
