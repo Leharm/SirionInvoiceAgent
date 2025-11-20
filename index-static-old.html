@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sirion - Invoice Intelligence Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="logo-mark"></div>
+          <span class="logo-text">sirion</span>
+        </div>
+        <div class="top-actions">
+          <button class="top-icon" aria-label="Search">
+            <span class="icon-circle">🔍</span>
+          </button>
+          <button class="top-icon" aria-label="Help">
+            <span class="icon-circle">?</span>
+          </button>
+          <button class="avatar" aria-label="User menu">
+            <span>LM</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel assistant-panel">
+          <div class="panel-header">
+            <h2>Sirion Contract Copilot</h2>
+            <span class="badge">AI</span>
+          </div>
+          
+          <div class="mode-selector">
+            <label>Mode</label>
+            <select class="mode-dropdown">
+              <option selected>Review invoice</option>
+              <option>Explain discrepancies</option>
+              <option>Prepare dispute</option>
+            </select>
+          </div>
+
+          <div class="agent-steps">
+            <div class="step-card">
+              <div class="step-icon">✓</div>
+              <p>I have checked this invoice against Contract <strong>C007142</strong>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-icon warning">⚠</div>
+              <p><strong>3 line items</strong> exceed the contracted rate by 8–12%. Estimated overbilling: <strong class="amount-highlight">$7,200</strong>.</p>
+            </div>
+          </div>
+
+          <div class="chat-section">
+            <div class="chat-messages">
+              <div class="message user-message">
+                <p>Why is this invoice high risk?</p>
+              </div>
+              <div class="message ai-message">
+                <p>Line items 3 and 4 are billed at <strong>$0.11/GB</strong> while the contract rate is <strong>$0.10/GB</strong> with a 2% uplift cap. Estimated overbilling is <strong>$7,200</strong> this month.</p>
+              </div>
+              <div class="message user-message">
+                <p>Show me the clause where this rate is defined.</p>
+              </div>
+              <div class="message ai-message">
+                <div class="clause-snippet">
+                  <div class="snippet-label">Section 2.2 – BASE RATES</div>
+                  <p class="snippet-text">
+                    "Base hourly rate for cloud infrastructure services shall be set at <mark>$85.00 per compute hour</mark> for standard tier instances..."
+                  </p>
+                  <button class="view-in-contract-btn">
+                    <span>View in contract</span>
+                    <span class="arrow">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="quick-chips">
+              <button class="chip">Explain all mismatches</button>
+              <button class="chip">Show past overbilling for this vendor</button>
+              <button class="chip">Draft dispute email</button>
+            </div>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                class="chat-input" 
+                placeholder="Ask anything about this invoice or contract…"
+              />
+              <div class="input-actions">
+                <button class="input-icon" aria-label="Voice input">🎤</button>
+                <button class="input-icon send" aria-label="Send">
+                  <span>➤</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel center-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Invoice Intelligence Workspace</p>
+              <h1>Invoice dashboard</h1>
+            </div>
+            <button class="ghost-btn">Configure</button>
+          </div>
+          <div class="panel-body">
+            <div class="summary-card">
+              <div class="summary-tile">
+                <span class="tile-label">Total invoices this month</span>
+                <strong>184</strong>
+                <span class="tile-diff up">+8% vs last month</span>
+              </div>
+              <div class="summary-tile">
+                <span class="tile-label">Flagged for review</span>
+                <strong>27</strong>
+                <span class="tile-diff down">-3% vs last month</span>
+              </div>
+              <div class="summary-tile">
+                <span class="tile-label">High risk invoices</span>
+                <strong>12</strong>
+                <span class="tile-diff up">+2% vs last month</span>
+              </div>
+              <div class="summary-tile">
+                <span class="tile-label">Potential savings identified</span>
+                <strong>$420K</strong>
+                <span class="tile-diff up">+11% vs last month</span>
+              </div>
+              <div class="summary-tile">
+                <span class="tile-label">Overdue for approval</span>
+                <strong>9</strong>
+                <span class="tile-diff flat">0% vs last month</span>
+              </div>
+            </div>
+
+            <div class="filter-pill">
+              <div class="filter-group">
+                <label>Invoice date</label>
+                <div class="pill-input">01 Oct – 31 Oct</div>
+              </div>
+              <div class="filter-group">
+                <label>Due date</label>
+                <div class="pill-input">15 Oct – 30 Nov</div>
+              </div>
+              <div class="filter-group">
+                <label>Vendor</label>
+                <div class="pill-input">All vendors</div>
+              </div>
+              <div class="filter-group">
+                <label>Risk level</label>
+                <div class="pill-input">All</div>
+              </div>
+              <div class="filter-group">
+                <label>Status</label>
+                <div class="pill-input">Pending review</div>
+              </div>
+              <button class="ghost-link">Advanced filters</button>
+            </div>
+
+            <div class="table-card">
+              <div class="table-head">
+                <h3>Invoices</h3>
+                <span class="table-meta">Showing 8 of 184</span>
+              </div>
+              <div class="table-wrapper">
+                <table class="invoice-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input type="checkbox" />
+                      </th>
+                      <th>Invoice ID</th>
+                      <th>Vendor</th>
+                      <th>Contract</th>
+                      <th>Invoice date</th>
+                      <th>Due date</th>
+                      <th>Amount</th>
+                      <th>Risk</th>
+                      <th>Discrepancy</th>
+                      <th>Potential savings</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><input type="checkbox" /></td>
+                      <td>#INV-98211</td>
+                      <td>Vertex Solutions</td>
+                      <td><a href="#">CTR-2031</a></td>
+                      <td>12 Oct 2025</td>
+                      <td>26 Oct 2025</td>
+                      <td>$84,200</td>
+                      <td><span class="risk-badge high">High</span></td>
+                      <td>Rate 10% above contract</td>
+                      <td>$8,420</td>
+                      <td><span class="status chip pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" /></td>
+                      <td>#INV-98177</td>
+                      <td>Acme Inc.</td>
+                      <td><a href="#">CTR-1467</a></td>
+                      <td>10 Oct 2025</td>
+                      <td>24 Oct 2025</td>
+                      <td>$64,900</td>
+                      <td><span class="risk-badge medium">Medium</span></td>
+                      <td>Duplicate line items</td>
+                      <td>$2,300</td>
+                      <td><span class="status chip review">Pending review</span></td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" /></td>
+                      <td>#INV-98120</td>
+                      <td>BlueArc Tech</td>
+                      <td><a href="#">CTR-1884</a></td>
+                      <td>07 Oct 2025</td>
+                      <td>21 Oct 2025</td>
+                      <td>$115,300</td>
+                      <td><span class="risk-badge low">Low</span></td>
+                      <td>Missing milestone reference</td>
+                      <td>$0</td>
+                      <td><span class="status chip auto">Auto approved</span></td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" /></td>
+                      <td>#INV-98088</td>
+                      <td>Globex Corp</td>
+                      <td><a href="#">CTR-1028</a></td>
+                      <td>03 Oct 2025</td>
+                      <td>17 Oct 2025</td>
+                      <td>$92,760</td>
+                      <td><span class="risk-badge high">High</span></td>
+                      <td>Scope outside SOW</td>
+                      <td>$6,100</td>
+                      <td><span class="status chip disputed">Disputed</span></td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" /></td>
+                      <td>#INV-98012</td>
+                      <td>Northwind Labs</td>
+                      <td><a href="#">CTR-0971</a></td>
+                      <td>30 Sep 2025</td>
+                      <td>14 Oct 2025</td>
+                      <td>$58,140</td>
+                      <td><span class="risk-badge medium">Medium</span></td>
+                      <td>Travel cost variance</td>
+                      <td>$1,540</td>
+                      <td><span class="status chip resolved">Resolved</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel details-panel">
+          <div class="panel-header-full">
+            <div class="contract-title-block">
+              <h2>MSA – Cloud Services for Region APAC</h2>
+              <p class="contract-id">Contract ID: <strong>C007142</strong></p>
+            </div>
+            <button class="icon-btn" aria-label="Close panel">✕</button>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn">Contract Overview</button>
+            <button class="tab-btn active">Pricing and Billing Terms</button>
+            <button class="tab-btn">Service Level Agreement</button>
+          </div>
+
+          <div class="panel-body contract-viewer">
+            <div class="contract-scroll-area">
+              <div class="contract-section">
+                <h3>1. PRICING STRUCTURE</h3>
+                <p class="contract-clause">
+                  1.1 The Parties have engaged in discussions and agreed to the terms governing their business relationship. THIS AGREEMENT, in creation of the mutual promises and set out herein, the Parties agree as follows.
+                </p>
+              </div>
+
+              <div class="contract-section">
+                <h3>2. BASE RATES AND VOLUME DISCOUNTS</h3>
+                <div class="highlight-badge">
+                  <span class="badge-label">Rate used for Invoice #INV-98211</span>
+                </div>
+                <div class="contract-clause highlighted">
+                  <p>
+                    <strong>2.1</strong> This Agreement comprises: (i) these Framework Terms; (ii) all applicable Policies; (iii) any additional documents specified in the Statement of Work; and (iv) where relevant, the acceptance of the Supplier of an order placed on an electronic ordering platform. A Statement of Work may be executed in hardcopy or electronic form.
+                  </p>
+                  <p>
+                    <strong>2.2</strong> Base hourly rate for cloud infrastructure services shall be set at <mark>$85.00 per compute hour</mark> for standard tier instances. For customers exceeding 1,000 compute hours per month, a tiered discount structure applies: (a) 1,000–5,000 hours: 8% discount; (b) 5,001–10,000 hours: 12% discount; (c) above 10,000 hours: 15% discount. 
+                  </p>
+                  <p>
+                    <strong>2.3</strong> To the extent of a conflict between the component documents of the Agreement, the Framework hereafter and provisions shall be determined in preference to the following hierarchy: (a) Statement of Work clauses shall take precedence; (b) these terms; (c) the electronic order platform acceptance form.
+                  </p>
+                </div>
+              </div>
+
+              <div class="contract-section">
+                <h3>3. INVOICING AND PAYMENT TERMS</h3>
+                <p class="contract-clause">
+                  3.1 Supplier shall invoice Customer monthly in arrears for all services rendered during the preceding calendar month. Each invoice shall itemize: (i) compute hours consumed; (ii) applicable rate tier; (iii) discount percentage applied; and (iv) total amount due.
+                </p>
+                <p class="contract-clause">
+                  3.2 Payment terms are Net 30 from invoice date. Late payments shall accrue interest at the rate of 1.5% per month or the maximum rate permitted by law, whichever is less.
+                </p>
+              </div>
+
+              <div class="contract-section">
+                <h3>4. RATE ADJUSTMENTS AND RENEWAL</h3>
+                <p class="contract-clause">
+                  4.1 The Supplier reserves the right to adjust base rates annually upon sixty (60) days written notice to Customer. Any rate increase shall not exceed the greater of (a) 5% or (b) the percentage increase in the Consumer Price Index over the preceding twelve months.
+                </p>
+                <p class="contract-clause">
+                  4.2 This Agreement shall continue for a period of three (3) years from the Effective Date and shall automatically renew for successive one-year terms unless either party provides written notice of non-renewal at least ninety (90) days prior to the end of the then-current term.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

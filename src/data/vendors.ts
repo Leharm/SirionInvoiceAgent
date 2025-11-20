@@ -1,0 +1,30 @@
+import { Vendor } from './types';
+
+export const vendors: Vendor[] = [
+  { vendorId: 'VEND-001', vendorName: 'Vendor 1', region: 'APAC', category: 'Marketing Services', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-002', vendorName: 'Vendor 2', region: 'APAC', category: 'Logistics', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-003', vendorName: 'Vendor 3', region: 'North America', category: 'SaaS', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-004', vendorName: 'Vendor 4', region: 'APAC', category: 'Logistics', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-005', vendorName: 'Vendor 5', region: 'LATAM', category: 'IT Support', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-006', vendorName: 'Vendor 6', region: 'Europe', category: 'IT Support', criticalityTier: 'Important' },
+  { vendorId: 'VEND-007', vendorName: 'Vendor 7', region: 'LATAM', category: 'Marketing Services', criticalityTier: 'Important' },
+  { vendorId: 'VEND-008', vendorName: 'Vendor 8', region: 'Europe', category: 'SaaS', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-009', vendorName: 'Vendor 9', region: 'North America', category: 'Marketing Services', criticalityTier: 'Important' },
+  { vendorId: 'VEND-010', vendorName: 'Vendor 10', region: 'Europe', category: 'IT Support', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-011', vendorName: 'Vendor 11', region: 'North America', category: 'Logistics', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-012', vendorName: 'Vendor 12', region: 'APAC', category: 'SaaS', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-013', vendorName: 'Vendor 13', region: 'Europe', category: 'Logistics', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-014', vendorName: 'Vendor 14', region: 'LATAM', category: 'Cloud Infrastructure', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-015', vendorName: 'Vendor 15', region: 'North America', category: 'Logistics', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-016', vendorName: 'Vendor 16', region: 'North America', category: 'Cloud Infrastructure', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-017', vendorName: 'Vendor 17', region: 'Europe', category: 'Marketing Services', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-018', vendorName: 'Vendor 18', region: 'LATAM', category: 'SaaS', criticalityTier: 'Important' },
+  { vendorId: 'VEND-019', vendorName: 'Vendor 19', region: 'North America', category: 'SaaS', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-020', vendorName: 'Vendor 20', region: 'Europe', category: 'Marketing Services', criticalityTier: 'Long tail' },
+  { vendorId: 'VEND-021', vendorName: 'Vendor 21', region: 'LATAM', category: 'Marketing Services', criticalityTier: 'Strategic' },
+  { vendorId: 'VEND-022', vendorName: 'Vendor 22', region: 'LATAM', category: 'Logistics', criticalityTier: 'Important' },
+  { vendorId: 'VEND-023', vendorName: 'Vendor 23', region: 'North America', category: 'Marketing Services', criticalityTier: 'Important' },
+  { vendorId: 'VEND-024', vendorName: 'Vendor 24', region: 'LATAM', category: 'Marketing Services', criticalityTier: 'Important' },
+  { vendorId: 'VEND-025', vendorName: 'Vendor 25', region: 'Europe', category: 'SaaS', criticalityTier: 'Important' },
+];
+
